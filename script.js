@@ -152,6 +152,24 @@ function moveBoard(direction) {
     return points;
 }
 
+// управление с клавиатуры
+document.addEventListener('keydown', function(event) {
+    const directions = {
+        ArrowLeft: 'left',
+        ArrowRight: 'right',
+        ArrowUp: 'up',
+        ArrowDown: 'down'
+    };
+
+    const direction = directions[event.key];
+
+    if (direction) {
+        event.preventDefault();
+        moveBoard(direction);
+    }
+});
+
+
 createBoard();
 
 // начальные плитки
