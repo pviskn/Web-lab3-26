@@ -1,7 +1,9 @@
 const size = 4;
 const gameBoard = document.getElementById('game-board');
+const scoreElement = document.getElementById('score');
 
 let board = [];
+let score = 0;
 
 // пустое игровое поле
 function createBoard() {
@@ -33,6 +35,11 @@ function renderBoard() {
             gameBoard.appendChild(cell);
         }
     }
+}
+
+// Отображение текущего счета
+function updateScore() {
+    scoreElement.textContent = score;
 }
 
 // добавление случайной плитки
@@ -139,8 +146,9 @@ function moveBoard(direction) {
         addRandomTile();
     }
 
+    score += points;
     renderBoard();
-
+    updateScore();
     return points;
 }
 
@@ -154,3 +162,4 @@ for (let i = 0; i < tileCount; i++) {
 }
 
 renderBoard();
+updateScore();
