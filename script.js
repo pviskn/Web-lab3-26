@@ -57,6 +57,93 @@ function addRandomTile() {
     board[cell.row][cell.col] = Math.random() < 0.9 ? 2 : 4;
 }
 
+// сдвиг и слияние плиток
+function mergeLine(line) {
+    let numbers = line.filter(value => value !== 0);
+    let points = 0;
+    let merged = true;
+
+    while (merged) {
+        merged = false;
+        const result = [];
+
+        for (let i = 0; i < numbers.length; i++) {
+            if (numbers[i] === numbers[i + 1]) {
+                const value = numbers[i] * 2;
+
+                result.push(value);
+                points += value;
+
+                i++;
+                merged = true;
+            } else {
+                result.push(numbers[i]);
+            }
+        }
+
+        numbers = result;
+    }
+
+    while (numbers.length < size) {
+        numbers.push(0);
+    }
+
+    return { line: numbers, points };
+}
+
+// перемещение плиток
+function moveBoard(direction) {
+    const oldBoard = JSON.stringify(board);
+    let points = 0;
+
+    for (let i = 0; i < size; i++) {
+        let line = [];
+
+        for (let j = 0; j < size; j++) {
+            if (direction === 'left' || direction === 'right') {
+                line.push(board[i][j]);
+            } else {
+                line.push(board[j][i]);
+            }
+        }
+
+        if (direction === 'right' || direction === 'down') {
+            line.reverse();
+        }
+
+        const result = mergeLine(line);
+
+        line = result.line;
+        points += result.points;
+
+        if (direction === 'right' || direction === 'down') {
+            line.reverse();
+        }
+
+        for (let j = 0; j < size; j++) {
+            if (direction === 'left' || direction === 'right') {
+                board[i][j] = line[j];
+            } else {
+                board[j][i] = line[j];
+            }
+        }
+    }
+
+    if (oldBoard === JSON.stringify(board)) {
+        return 0;
+    }
+
+    const newTileCount = Math.floor(Math.random() * 2) + 1;
+
+    for (let i = 0; i < newTileCount; i++) {
+        addRandomTile();
+    }
+
+    renderBoard();
+
+    return points;
+}
+
 createBoard();
 
 // начальные плитки
