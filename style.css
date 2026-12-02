@@ -109,6 +109,8 @@ button:disabled {
     aspect-ratio: 1 / 1;
     background-color: var(--board-color);
     border-radius: 10px;
+    touch-action: none;
+    position: relative;
 }
 
 .instructions {
@@ -131,6 +133,7 @@ button:disabled {
     background-color: rgba(250, 248, 239, 0.95);
     border-radius: 10px;
     text-align: center;
+    z-index: 2;
 }
 
 #game-over[hidden] {
@@ -267,4 +270,20 @@ td {
     background-color: #3c3a32;
     color: #f9f6f2;
     font-size: 22px;
+}
+
+#record-form[hidden] {
+    display: none;
+}
+
+td {
+    overflow-wrap: anywhere;
+}
+
+/* анимация плиток */
+
+.moving-tile {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
 }
