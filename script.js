@@ -1,6 +1,8 @@
 const size = 4;
 const gameBoard = document.getElementById('game-board');
 const scoreElement = document.getElementById('score');
+const restartBtn = document.getElementById('restart-btn');
+const playAgainBtn = document.getElementById('play-again-btn');
 
 let board = [];
 let score = 0;
@@ -169,15 +171,23 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
+// начало игры
+function startGame() {
+    createBoard();
+    score = 0;
 
-createBoard();
+    const tileCount = Math.floor(Math.random() * 3) + 1;
 
-// начальные плитки
-const tileCount = Math.floor(Math.random() * 3) + 1;
+    for (let i = 0; i < tileCount; i++) {
+        addRandomTile();
+    }
 
-for (let i = 0; i < tileCount; i++) {
-    addRandomTile();
+    renderBoard();
+    updateScore();
 }
 
-renderBoard();
-updateScore();
+// кнопки перезапуска
+restartBtn.addEventListener('click', startGame);
+playAgainBtn.addEventListener('click', startGame);
+
+startGame();
