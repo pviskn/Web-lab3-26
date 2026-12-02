@@ -1,10 +1,10 @@
 :root {
-    --background: #faf8ef;
-    --text-color: #776e65;
-    --board-color: #bbada0;
-    --cell-color: #cdc1b4;
-    --button-color: #8f7a66;
-    --button-hover: #776452;
+    --background: #fff4f8;
+    --text-color: #7a4b5c;
+    --board-color: #e8b7c8;
+    --cell-color: #f4d7e1;
+    --button-color: #d98aa6;
+    --button-hover: #c96f90;
     --white: #ffffff;
 }
 
@@ -212,63 +212,65 @@ td {
 /* цвета плиток */
 
 .tile-2 {
-    background-color: #eee4da;
+    background-color: #fdebf1;
+    color: #7a4b5c;
 }
 
 .tile-4 {
-    background-color: #ede0c8;
+    background-color: #fbd8e5;
+    color: #7a4b5c;
 }
 
 .tile-8 {
-    background-color: #f2b179;
-    color: #f9f6f2;
+    background-color: #f7b7cb;
+    color: #ffffff;
 }
 
 .tile-16 {
-    background-color: #f59563;
-    color: #f9f6f2;
+    background-color: #f39ab6;
+    color: #ffffff;
 }
 
 .tile-32 {
-    background-color: #f67c5f;
-    color: #f9f6f2;
+    background-color: #ef7da2;
+    color: #ffffff;
 }
 
 .tile-64 {
-    background-color: #f65e3b;
-    color: #f9f6f2;
+    background-color: #e85f8f;
+    color: #ffffff;
 }
 
 .tile-128 {
-    background-color: #edcf72;
-    color: #f9f6f2;
+    background-color: #d94f86;
+    color: #ffffff;
 }
 
 .tile-256 {
-    background-color: #edcc61;
-    color: #f9f6f2;
+    background-color: #c93f7c;
+    color: #ffffff;
 }
 
 .tile-512 {
-    background-color: #edc850;
-    color: #f9f6f2;
+    background-color: #b83272;
+    color: #ffffff;
 }
 
 .tile-1024 {
-    background-color: #edc53f;
-    color: #f9f6f2;
+    background-color: #a52867;
+    color: #ffffff;
     font-size: 26px;
 }
 
 .tile-2048 {
-    background-color: #edc22e;
-    color: #f9f6f2;
+    background-color: #8f1f5a;
+    color: #ffffff;
     font-size: 26px;
 }
 
 .tile-large {
-    background-color: #3c3a32;
-    color: #f9f6f2;
+    background-color: #6f1847;
+    color: #ffffff;
     font-size: 22px;
 }
 
@@ -286,4 +288,145 @@ td {
     position: absolute;
     z-index: 1;
     pointer-events: none;
+}
+
+/* адаптивность */
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px 15px;
+    }
+
+    .game-container {
+        max-width: 420px;
+    }
+
+    h1 {
+        font-size: 56px;
+    }
+
+    .cell {
+        font-size: 28px;
+    }
+
+    .tile-1024,
+    .tile-2048 {
+        font-size: 24px;
+    }
+
+    .tile-large {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    h1 {
+        font-size: 44px;
+    }
+
+    .score-box {
+        min-width: 80px;
+        padding: 8px 12px;
+    }
+
+    #score {
+        font-size: 24px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .game-buttons {
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    .game-buttons button {
+        min-width: 120px;
+    }
+
+    button {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    #game-board {
+        gap: 6px;
+        padding: 6px;
+    }
+
+    .cell {
+        font-size: 24px;
+        border-radius: 4px;
+    }
+
+    .tile-1024,
+    .tile-2048 {
+        font-size: 20px;
+    }
+
+    .tile-large {
+        font-size: 16px;
+    }
+
+    #game-over {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    #game-message {
+        font-size: 22px;
+    }
+
+    #record-form {
+        width: 90%;
+        max-width: 250px;
+    }
+
+    #player-name {
+        width: 100%;
+    }
+
+    #records-modal {
+        padding: 15px;
+    }
+
+    .modal-header h2 {
+        font-size: 20px;
+    }
+
+    th,
+    td {
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    .instructions {
+        font-size: 12px;
+    }
+}
+
+/* анимация слияния */
+
+.merged-tile {
+    animation: merge 0.18s ease-in-out;
+}
+
+@keyframes merge {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }

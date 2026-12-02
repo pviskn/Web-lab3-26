@@ -125,9 +125,14 @@ function mergeLine(line) {
 
     const resultLine = [];
     const moves = [];
+    const mergedTiles = [];
 
     for (let i = 0; i < numbers.length; i++) {
         resultLine.push(numbers[i].value);
+
+        if (numbers[i].indexes.length > 1) {
+            mergedTiles.push(i);
+        }
 
         for (const index of numbers[i].indexes) {
             moves.push({
@@ -144,7 +149,8 @@ function mergeLine(line) {
     return {
         line: resultLine,
         points: points,
-        moves: moves
+        moves: moves,
+        mergedTiles: mergedTiles
     };
 }
 
@@ -236,6 +242,15 @@ function animateTiles(moves) {
     return Promise.all(animations);
 }
 
+// анимация слияния плиток
+function animateMergedTiles(mergedTiles) {
+    const cells = gameBoard.children;
+
+    for (const index of mergedTiles) {
+        cells[index].classList.add('merged-tile');
+    }
+}
+
 // перемещение плиток
 function moveBoard(direction) {
     if (isGameOver || recordsModal.open || isAnimating) {
@@ -245,6 +260,7 @@ function moveBoard(direction) {
     const oldBoard = JSON.stringify(board);
     let points = 0;
     const moves = [];
+    const mergedTiles = [];
 
     for (let i = 0; i < size; i++) {
         let line = [];
@@ -275,6 +291,10 @@ function moveBoard(direction) {
                 from: indexes[move.from],
                 to: indexes[move.to]
             });
+        }
+
+        for (const index of result.mergedTiles) {
+            mergedTiles.push(indexes[index]);
         }
 
         if (direction === 'right' || direction === 'down') {
@@ -318,6 +338,7 @@ function moveBoard(direction) {
     animateTiles(moves).finally(function() {
         renderBoard();
         updateScore();
+        animateMergedTiles(mergedTiles);
 
         isAnimating = false;
         undoBtn.disabled = isGameOver;
