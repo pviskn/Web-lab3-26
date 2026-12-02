@@ -20,9 +20,15 @@ function renderBoard() {
             const cell = document.createElement('div');
             cell.classList.add('cell');
 
-            if (board[row][col] !== 0) {
-                cell.textContent = board[row][col];
-            }
+            const value = board[row][col];
+            if (value !== 0) {
+                cell.textContent = value;
+                if (value <= 2048) {
+                    cell.classList.add('tile-' + value);
+                } else {
+                    cell.classList.add('tile-large');
+                }
+}
 
             gameBoard.appendChild(cell);
         }
