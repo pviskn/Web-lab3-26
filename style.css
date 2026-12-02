@@ -1,4 +1,3 @@
-
 :root {
     --background: #faf8ef;
     --text-color: #776e65;
@@ -193,4 +192,16 @@ td {
     padding: 10px;
     text-align: left;
     border-bottom: 1px solid var(--board-color);
+}
+
+/* клетки игрового поля */
+
+.cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--cell-color);
+    border-radius: 6px;
+    font-size: 32px;
+    font-weight: bold;
 }
