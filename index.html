@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра 2048</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="game-container">
+        <header class="game-header">
+            <h1>2048</h1>
+
+            <div class="score-box">
+                <p>Очки</p>
+                <span id="score">0</span>
+            </div>
+        </header>
+
+        <p class="description">
+            Объединяй одинаковые плитки, чтобы получить 2048!
+        </p>
+
+        <div class="game-buttons">
+            <button id="restart-btn">Начать заново</button>
+            <button id="undo-btn" disabled>Отменить ход</button>
+            <button id="records-btn">Рекорды</button>
+        </div>
+
+        <div class="board-container">
+            <div id="game-board"></div>
+
+            <section id="game-over" hidden>
+                <h2 id="game-message">Игра окончена!</h2>
+
+                <form id="record-form">
+                    <label for="player-name">Ваше имя</label>
+
+                    <input type="text"
+                           id="player-name"
+                           placeholder="Введите имя"
+                           maxlength="30"
+                           required>
+
+                    <button type="submit">
+                        Сохранить результат
+                    </button>
+                </form>
+
+                <button id="play-again-btn">Начать заново</button>
+            </section>
+        </div>
+
+        <p class="instructions">
+            Используйте стрелки на клавиатуре для перемещения плиток.
+        </p>
+    </main>
+
+    <dialog id="records-modal">
+        <div class="modal-header">
+            <h2>Таблица рекордов</h2>
+            <button id="close-records-btn"
+                    aria-label="Закрыть">×</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Имя</th>
+                    <th>Очки</th>
+                    <th>Дата</th>
+                </tr>
+            </thead>
+            <tbody id="records-list">
+            </tbody>
+        </table>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
