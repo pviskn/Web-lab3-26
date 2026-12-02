@@ -3,9 +3,13 @@ const gameBoard = document.getElementById('game-board');
 const scoreElement = document.getElementById('score');
 const restartBtn = document.getElementById('restart-btn');
 const playAgainBtn = document.getElementById('play-again-btn');
+const gameOverElement = document.getElementById('game-over');
+const gameMessage = document.getElementById('game-message');
+const recordForm = document.getElementById('record-form');
 
 let board = [];
 let score = 0;
+let isGameOver = false;
 
 // пустое игровое поле
 function createBoard() {
@@ -100,8 +104,41 @@ function mergeLine(line) {
     return { line: numbers, points };
 }
 
+// проверка окончания игры
+function checkGameOver() {
+    for (let row = 0; row < size; row++) {
+        for (let col = 0; col < size; col++) {
+            const value = board[row][col];
+
+            if (value === 0) {
+                return false;
+            }
+
+            if (col < size - 1 && value === board[row][col + 1]) {
+                return false;
+            }
+
+            if (row < size - 1 && value === board[row + 1][col]) {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+// завершение игры
+function finishGame() {
+    isGameOver = true;
+    gameMessage.textContent = 'Игра окончена!';
+    gameOverElement.hidden = false;
+}
+
 // перемещение плиток
 function moveBoard(direction) {
+    if (isGameOver) {
+        return 0;
+    }
     const oldBoard = JSON.stringify(board);
     let points = 0;
 
@@ -139,6 +176,9 @@ function moveBoard(direction) {
     }
 
     if (oldBoard === JSON.stringify(board)) {
+        if (checkGameOver()) {
+            finishGame();
+        }
         return 0;
     }
 
@@ -151,11 +191,17 @@ function moveBoard(direction) {
     score += points;
     renderBoard();
     updateScore();
+    if (checkGameOver()) {
+        finishGame();
+    }
     return points;
 }
 
 // управление с клавиатуры
 document.addEventListener('keydown', function(event) {
+    if (isGameOver) {
+        return;
+    }
     const directions = {
         ArrowLeft: 'left',
         ArrowRight: 'right',
@@ -173,6 +219,11 @@ document.addEventListener('keydown', function(event) {
 
 // начало игры
 function startGame() {
+    isGameOver = false;
+    gameOverElement.hidden = true;
+    gameMessage.textContent = 'Игра окончена!';
+    recordForm.hidden = false;
+    recordForm.reset();
     createBoard();
     score = 0;
 
